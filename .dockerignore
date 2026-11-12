@@ -1,0 +1,55 @@
+# ==============================================================================
+# Thought Trace — Docker Build Context Exclusions
+# ==============================================================================
+
+# Secrets, Credentials & Local Environments
+.env
+.env.*
+backend/.env
+backend/.env.*
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+
+# Version Control & IDEs
+.git
+.gitignore
+.gitattributes
+.gemini
+.vscode
+.idea
+.agents
+
+# Python Artifacts & Test Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.venv/
+env/
+venv/
+backend/tests/
+
+# Frontend Source, Assets & Build Outputs
+node_modules/
+dist/
+build/
+src/
+public/
+package.json
+package-lock.json
+vite.config.ts
+tailwind.config.js
+postcss.config.js
+eslint.config.js
+tsconfig*.json
+
+# Documentation & Scratch Artifacts
+*.md
+docs/
+.tempmediaStorage/
