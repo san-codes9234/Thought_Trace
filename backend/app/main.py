@@ -22,8 +22,6 @@ app = FastAPI(
     docs_url="/docs" if not settings.is_production else None,
     redoc_url="/redoc" if not settings.is_production else None,
 )
-
-# Explicit CORS Origins Configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
@@ -32,8 +30,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-# Standard Error Handlers (RFC 7807 aligned, masks internal exceptions)
 @app.exception_handler(HTTPException)
 async def http_exception_handler(_: Request, exc: HTTPException) -> JSONResponse:
     """Format HTTPExceptions uniformly without exposing internal state."""
@@ -89,9 +85,5 @@ async def unhandled_exception_handler(_: Request, exc: Exception) -> JSONRespons
         },
     )
 
-
-# Root level liveness & readiness check probes
 app.include_router(health_router, tags=["Health"])
-
-# Versioned API routes (/api/v1)
 app.include_router(api_v1_router, prefix=settings.API_V1_STR)
