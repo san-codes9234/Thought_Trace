@@ -39,7 +39,7 @@ def resolve_default_difficulty_mix(
     elif problem_count == 2:
         return {"easy": 1, "medium": 1}
     elif problem_count == 3:
-        # Check company profile for hard skew if company has hig
+        # Check company profile for
         if target_company_id:
             profile_res = get_company_profile(target_company_id)
             profile = profile_res[0] if profile_res else None
